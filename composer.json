@@ -1,0 +1,16 @@
+{
+    "name": "fmikl/wp-contact-form",
+    "description": "An OOP contact form builder for WordPress with Ajax handling.",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Mikael Fourré"
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "classes/"
+        ]
+    }
+}

@@ -11,6 +11,15 @@ This project enables the rapid and easy creation of contact forms for WordPress 
 
 ## Installation and Setup
 
+With Composer, which autoloads the classes:
+
+```sh
+composer config repositories.wp-contact-form vcs https://github.com/FmiKL/wp-contact-form
+composer require fmikl/wp-contact-form
+```
+
+Or manually:
+
 1. Clone or download this repository into your WordPress environment.
 2. Import the classes into your `functions.php` file or your plugin.
 
