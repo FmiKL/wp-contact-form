@@ -17,7 +17,7 @@ class Contact_Form {
      * @since 2.0.0
      * @see Option_Page::enqueues_assets()
      */
-    private const ASSETS_PATH = '/wp-contact-form/assets';
+    private const ASSETS_PATH = '/assets';
 
     /**
      * Shortcode for the contact form.
@@ -86,7 +86,7 @@ class Contact_Form {
      * @since 1.0.0
      */
     public function enqueues_assets() {
-        $assets_path_directory_uri = get_template_directory_uri() . self::ASSETS_PATH;
+        $assets_path_directory_uri = self::get_assets_uri();
 
         if ( ! wp_style_is( 'form-contact', 'registered' ) ) {
             wp_enqueue_style( 'form-contact', $assets_path_directory_uri . '/css/form-contact.css' );
@@ -432,5 +432,18 @@ class Contact_Form {
         }
 
         return isset( $options['default'] ) ? 'value="' . esc_attr( $options['default'] ) . '"' : '';
+    }
+
+    /**
+     * Returns the URI of the assets directory, wherever the library is installed in the theme.
+     *
+     * @return string URI of the assets directory.
+     * @since 2.3.2
+     */
+    private static function get_assets_uri() {
+        $theme_path   = wp_normalize_path( get_template_directory() );
+        $library_path = wp_normalize_path( dirname( __DIR__ ) );
+
+        return get_template_directory_uri() . substr( $library_path, strlen( $theme_path ) ) . self::ASSETS_PATH;
     }
 }
