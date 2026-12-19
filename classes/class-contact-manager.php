@@ -5,7 +5,7 @@
  * 
  * @package WP_Contact_Form
  * @author Mikael Fourré
- * @version 2.4.2
+ * @version 2.5.0
  * @see https://github.com/FmiKL/wp-contact-form
  */
 class Contact_Manager {
@@ -18,6 +18,22 @@ class Contact_Manager {
      * @since 2.0.0
      */
     private const TEST_MODE = array( 'local' );
+
+    /**
+     * Maximum number of submissions per IP address within the rate limit window.
+     *
+     * @var int
+     * @since 2.5.0
+     */
+    private const RATE_LIMIT = 5;
+
+    /**
+     * Duration of the rate limit window, in seconds.
+     *
+     * @var int
+     * @since 2.5.0
+     */
+    private const RATE_LIMIT_WINDOW = 600;
 
     /**
      * Shortcode for the contact form.
@@ -147,6 +163,10 @@ class Contact_Manager {
             $this->http_response_message( 403, array( 'message' => 'Forbidden' ) );
         }
 
+        if ( $this->is_rate_limited() ) {
+            $this->http_response_message( 429, array( 'message' => 'Too Many Requests' ) );
+        }
+
         $data_fields = $this->get_data_fields();
         $this->sanitize_data_fields( $data_fields );
 
@@ -174,6 +194,27 @@ class Contact_Manager {
             'message' => 'Bad Request',
             'errors'  => $validator->get_errors(),
         ) );
+    }
+
+    /**
+     * Checks if the client has reached the submission limit.
+     *
+     * @return bool Returns true if the client is rate limited, false otherwise.
+     * @since 2.5.0
+     */
+    private function is_rate_limited() {
+        $ip  = $_SERVER['REMOTE_ADDR'] ?? '';
+        $key = 'contact_rate_' . md5( $this->shortcode . '|' . $ip );
+
+        $count = (int) get_transient( $key );
+
+        if ( $count >= self::RATE_LIMIT ) {
+            return true;
+        }
+
+        set_transient( $key, $count + 1, self::RATE_LIMIT_WINDOW );
+
+        return false;
     }
 
     /**
