@@ -4,7 +4,7 @@
  * 
  * @package WP_Contact_Form
  * @author Mikael Fourré
- * @version 2.4.0
+ * @version 2.4.1
  * @see https://github.com/FmiKL/wp-contact-form
  */
 class Contact_Form {
@@ -434,15 +434,15 @@ class Contact_Form {
     }
 
     /**
-     * Returns the URI of the assets directory, wherever the library is installed in the theme.
+     * Returns the URI of the assets directory, wherever the library is installed in wp-content.
      *
      * @return string URI of the assets directory.
      * @since 2.3.2
      */
     private static function get_assets_uri() {
-        $theme_path   = wp_normalize_path( get_template_directory() );
+        $content_path = wp_normalize_path( WP_CONTENT_DIR );
         $library_path = wp_normalize_path( dirname( __DIR__ ) );
 
-        return get_template_directory_uri() . substr( $library_path, strlen( $theme_path ) ) . self::ASSETS_PATH;
+        return content_url( substr( $library_path, strlen( $content_path ) ) ) . self::ASSETS_PATH;
     }
 }

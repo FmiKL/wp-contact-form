@@ -5,7 +5,7 @@
  * 
  * @package WP_Contact_Form
  * @author Mikael Fourré
- * @version 2.4.0
+ * @version 2.4.1
  * @see https://github.com/FmiKL/wp-contact-form
  */
 class Contact_Manager {
