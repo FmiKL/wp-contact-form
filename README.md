@@ -9,7 +9,7 @@ An OOP contact form builder for WordPress with Ajax handling.
 - Automatic mail headers from `email`, `name` and `subject` fields
 - Ajax submission with validation and error display
 - Nonce + honeypot spam protection
-- Test mode on localhost
+- Test mode in local environment
 
 ## Setup
 

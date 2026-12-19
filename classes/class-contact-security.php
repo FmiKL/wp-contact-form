@@ -4,7 +4,7 @@
  * 
  * @package WP_Contact_Form
  * @author Mikael Fourré
- * @version 2.4.1
+ * @version 2.4.2
  * @see https://github.com/FmiKL/wp-contact-form
  */
 trait Contact_Security {

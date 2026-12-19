@@ -5,19 +5,19 @@
  * 
  * @package WP_Contact_Form
  * @author Mikael Fourré
- * @version 2.4.1
+ * @version 2.4.2
  * @see https://github.com/FmiKL/wp-contact-form
  */
 class Contact_Manager {
     use Contact_Security;
 
     /**
-     * Hosts that are considered as test mode.
-     * 
+     * Environment types that are considered as test mode.
+     *
      * @var array
      * @since 2.0.0
      */
-    private const TEST_MODE = array( 'localhost', '127.0.0.1' );
+    private const TEST_MODE = array( 'local' );
 
     /**
      * Shortcode for the contact form.
@@ -183,7 +183,7 @@ class Contact_Manager {
      * @since 2.0.0
      */
     private function is_test_mode() {
-        return in_array( $_SERVER['SERVER_NAME'], self::TEST_MODE );
+        return in_array( wp_get_environment_type(), self::TEST_MODE, true );
     }
 
     /**
